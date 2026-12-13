@@ -18,8 +18,6 @@ Diseño e implementación de la infraestructura (VLAN, HSRP, ACL, ASA, SSH, DMZ)
 - Controles: ACL por VLAN, SSH solo desde la VLAN de gestión, DMZ publicada a través del ASA.
 - Respuesta al incidente (detección, análisis, contención, erradicación, recuperación, validación): comparé las ACL de R1 y R2 y sus contadores, aislé el equipo con `deny ip host 192.168.40.10 any` en ambos routers, eliminé la causa y añadí la ACL `PROTEGER_BD` como segunda capa.
 
-![Diagrama lógico de NEXORA](C:\Users\Enmanuel Carrasco\Documents\Consejería ING - Sistemas\Repo - CV Consejeria\01- NEXORA-Redes-Ciberseguridad\evidencias\Imagen representación sistema de red.png)
-
 Diagrama lógico de la Actividad 5. La topología real de Packet Tracer está en `evidencias/EV-T01.png`.
 
 ## Evidencias
