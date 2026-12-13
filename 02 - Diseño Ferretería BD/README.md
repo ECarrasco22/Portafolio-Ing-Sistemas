@@ -1,34 +1,38 @@
-# Base de datos de un taller de vehículos
+# Base de datos de una ferretería
 
-**Categoría:** Bases de datos (diseño)
-**Contexto:** Bases de Datos I (INS377-01), Caso Práctico #3, INTEC. Grupal, 5 integrantes. El enunciado y los datos los proporcionó el docente.
-**Herramientas:** modelado entidad-relación y diagramas relacionales
+**Categoría:** Bases de datos (diseño e implementación)
+**Contexto:** Bases de Datos I (INS377-01), proyecto final de ingeniería inversa, INTEC. Grupal, 5 integrantes. Caso del curso a partir de un libro de Excel 
+**Herramientas:** MySQL, MySQL Workbench
 
 ## Problema
-Un taller necesitaba registrar clientes, vehículos, órdenes de servicio, mecánicos y repuestos, y emitir el total de cada orden (repuestos + mano de obra + ITBIS 18 %), además del historial de cada vehículo.
+Un libro de Excel sin documentación ni validaciones duplicaba datos y no permitía responder preguntas básicas del negocio (ventas a crédito por mes, productos sin movimiento, margen real por artículo).
 
 ## Objetivo
-Diseñar y normalizar la base de datos a partir de 19 reglas de negocio.
+Diseñar, normalizar e implementar una base de datos relacional en MySQL.
 
 ## Mi contribución
-[COMPLETAR: fases de normalización (1FN, 2FN, 3FN) y lo que hizo cada compañero]
+Fases de normalización.
 
 ## Solución técnica
-Del modelo E-R inicial (5 entidades) a 3FN, con catálogos para estado, especialidad, marca, modelo y falla; luego desnormalización, opciones de mejora y modelo relacional.
+- 28 problemas inventariados, 19 reglas de negocio y 9 supuestos.
+- Normalización 1FN–3FN, desnormalizaciones justificadas y mejoras de diseño.
+- Modelo relacional de tablas en MySQL y 10 consultas de negocio.
 
 ## Evidencias
-`diagramas/`: 7 diagramas (E-R, 1FN, 2FN, 3FN, desnormalizado, opciones de mejora y modelo relacional) y el documento del caso.
+- `diagramas/`: modelo E-R, etapas de normalización y modelo relacional
+- `sql/`: esquema, triggers y datos [COMPLETAR: si no tienes el .sql, elimina esta línea]
+- `consultas/`: las 10 consultas con sus resultados
+- Diccionario de datos y documento del proyecto (versión pública)
 
 ## Resultados
-Modelo relacional completo y coherente con las reglas del negocio.
+El modelo responde lo que el Excel no podía. Por ejemplo, el margen con costo promedio difiere del último costo (RD$477.50 frente a RD$485.00 en el cemento gris), y la suma de ventas por vendedor (RD$316,250.92) coincide con la suma mensual.
 
 ## Limitaciones
-- Es solo diseño documental: no se implementó en un gestor de bases de datos.
-- Las reglas 8, 16 y 19 (fechas, existencia no negativa y cálculo de totales) no se documentaron como restricciones.
-- Mejoras como la facturación y los totales derivados son propuestas, no requisitos del caso.
+- La nómina y el cumplimiento normativo (DGII, Ley 87-01) son mejoras, no requisitos del caso.
+- El supuesto S2 (RNC y cédula en columnas separadas) no coincide con el modelo final (`numeroIdentificacion` + `tipoDocumento`).
 
-## Aprendí
-El precio y la tarifa aplicados son atributos requeridos por las reglas y no una redundancia. Hoy los incluiría desde el modelo normalizado.
 
 ## Cómo revisarlo
-Abrir los diagramas de `diagramas/` en orden y compararlos con las reglas del negocio del documento.
+1. Instalar MySQL 8 y MySQL Workbench.
+2. Ejecutar el script de `sql/`.
+3. Correr las consultas de `consultas/` y comparar con los resultados documentados.
