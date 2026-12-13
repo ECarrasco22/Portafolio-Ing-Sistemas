@@ -11,7 +11,7 @@ Un taller necesitaba registrar clientes, vehículos, órdenes de servicio, mecá
 Diseñar y normalizar la base de datos a partir de 19 reglas de negocio.
 
 ## Mi contribución
-[COMPLETAR: fases de normalización (1FN, 2FN, 3FN) y lo que hizo cada compañero]
+Fases de Normalización
 
 ## Solución técnica
 Del modelo E-R inicial (5 entidades) a 3FN, con catálogos para estado, especialidad, marca, modelo y falla; luego desnormalización, opciones de mejora y modelo relacional.
