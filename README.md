@@ -4,9 +4,9 @@ Estudiante de Ingeniería de Sistemas en INTEC. Tres proyectos académicos con d
 
 | Proyecto | Área | Tipo | Carpeta |
 |---|---|---|---|
-| NEXORA | Redes y ciberseguridad | Grupal (4), simulación en Packet Tracer | [01-NEXORA-Redes-Ciberseguridad](01-NEXORA-Redes-Ciberseguridad) |
-| Taller de vehículos | Bases de datos | Grupal (5), diseño documental | [02-BD-Taller-Vehiculos](02-BD-Taller-Vehiculos) |
-| Ferretería | Bases de datos | Grupal (5), diseño e implementación en MySQL | [03-BD-Ferreteria](03-BD-Ferreteria) |
+| NEXORA | Redes y ciberseguridad | Simulación en Packet Tracer | [01-NEXORA-Redes-Ciberseguridad](01-NEXORA-Redes-Ciberseguridad) |
+| Taller de vehículos | Bases de datos | Diseño documental | [02-BD-Taller-Vehiculos](02-BD-Taller-Vehiculos) |
+| Ferretería | Bases de datos | Diseño e implementación en MySQL | [03-BD-Ferreteria](03-BD-Ferreteria) |
 
 Todos son trabajos de curso en INTEC. Cada README declara mi contribución y las limitaciones.
 
