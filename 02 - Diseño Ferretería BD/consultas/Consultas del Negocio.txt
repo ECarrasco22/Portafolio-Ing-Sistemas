@@ -1,0 +1,162 @@
+**1. Ventas por mes, contado vs crédito**
+
+```sql
+SELECT MONTH(f.fechaFactura) AS mes,
+       cp.nombreCondicionPago AS condicion,
+       SUM(f.monto_total)     AS total_vendido
+FROM factura f
+JOIN condicionPago cp ON cp.codCondicionPago = f.codCondicionPago
+WHERE f.codEstadoFactura <> 4
+GROUP BY MONTH(f.fechaFactura), cp.nombreCondicionPago
+ORDER BY mes, condicion;
+```
+Debe dar: ago contado 10,944.50 / crédito 179,524.32 · sep contado 12,679.10 / crédito 113,103.00.
+
+**2. Top 5 productos — dos consultas separadas** (más simple que meter ranking doble)
+
+```sql
+-- por cantidad
+SELECT p.descripcionProducto, SUM(d.cantidad) AS unidades
+FROM detalle_factura d
+JOIN factura f  ON f.numFactura  = d.numFactura
+JOIN producto p ON p.codProducto = d.codProducto
+WHERE f.codEstadoFactura <> 4
+GROUP BY p.codProducto, p.descripcionProducto
+ORDER BY unidades DESC
+LIMIT 5;
+
+-- por monto
+SELECT p.descripcionProducto, SUM(d.importe) AS monto
+FROM detalle_factura d
+JOIN factura f  ON f.numFactura  = d.numFactura
+JOIN producto p ON p.codProducto = d.codProducto
+WHERE f.codEstadoFactura <> 4
+GROUP BY p.codProducto, p.descripcionProducto
+ORDER BY monto DESC
+LIMIT 5;
+```
+
+**3. Clientes con saldo pendiente y días de la deuda**
+
+```sql
+SELECT c.nombreCliente,
+       x.numFactura,
+       x.montoPendiente,
+       DATEDIFF(CURDATE(), x.fecha_registro)     AS dias_antiguedad,
+       DATEDIFF(CURDATE(), x.fecha_vencimiento)  AS dias_vencida
+FROM cuentas_por_cobrar x
+JOIN cliente c ON c.codCliente = x.codCliente
+WHERE x.montoPendiente > 0
+  AND x.codEstadoCxC <> 4
+ORDER BY dias_vencida DESC;
+```
+No necesitas tocar `cobro`: el trigger ya mantiene `montoPendiente`. `dias_vencida` negativo = aún no vence.
+
+**4. Ventas y ticket promedio por vendedor**
+
+```sql
+SELECT e.nombreEmpleado, e.apellidoEmpleado,
+       COUNT(*)           AS facturas,
+       SUM(f.monto_total) AS total_vendido,
+       AVG(f.monto_total) AS ticket_promedio
+FROM factura f
+JOIN empleado e ON e.codEmpleado = f.codEmpleado
+WHERE f.codEstadoFactura <> 4
+GROUP BY e.codEmpleado, e.nombreEmpleado, e.apellidoEmpleado
+ORDER BY total_vendido DESC;
+```
+Carlos 264,224.72 (52,844.94) · Yessica 37,376.50 (7,475.30) · Ramón 14,649.70 (2,929.94).
+
+**5. Margen bruto por producto**
+
+```sql
+SELECT p.descripcionProducto,
+       p.precioVenta,
+       AVG(dc.precioCompra) AS costo_promedio,
+       p.precioVenta - AVG(dc.precioCompra) AS margen,
+       (p.precioVenta - AVG(dc.precioCompra)) * 100 / p.precioVenta AS margen_pct
+FROM producto p
+LEFT JOIN detalle_compra dc ON dc.codProducto = p.codProducto
+GROUP BY p.codProducto, p.descripcionProducto, p.precioVenta
+ORDER BY margen_pct DESC;
+```
+El `LEFT JOIN` es a propósito: el Martillo 16 oz no tiene compras, y así sale con costo `NULL` en vez de desaparecer. Cemento 475, Pintura 892.
+
+**6. Bajo existencia mínima y quién lo suministra**
+
+```sql
+SELECT p.descripcionProducto, p.existencia, p.existenciaMinima,
+       s.nombreSuplidor, s.telefonoPrincipalContacto
+FROM producto p
+JOIN suplidor s ON s.codSuplidor = p.codSuplidor
+WHERE p.existencia < p.existenciaMinima
+ORDER BY p.descripcionProducto;
+```
+
+**7. Porcentaje de ventas por categoría** (subconsulta escalar para el denominador, sin `OVER`)
+
+```sql
+SELECT cat.nombreCategoriaProducto,
+       SUM(d.importe) AS venta_categoria,
+       SUM(d.importe) * 100 / (SELECT SUM(d2.importe)
+                               FROM detalle_factura d2
+                               JOIN factura f2 ON f2.numFactura = d2.numFactura
+                               WHERE f2.codEstadoFactura <> 4) AS porcentaje
+FROM detalle_factura d
+JOIN factura f            ON f.numFactura = d.numFactura
+JOIN CategoriaProducto cat ON cat.codCategoriaProducto = d.codCategoriaProducto
+WHERE f.codEstadoFactura <> 4
+GROUP BY cat.nombreCategoriaProducto
+ORDER BY porcentaje DESC;
+```
+Construcción 79.57 · Electricidad 14.83 · Pintura 3.39 · Plomería 2.21. **Herramientas no aparece** porque no vendió nada; si el profe quiere verla con 0 %, hay que partir de `CategoriaProducto` con `LEFT JOIN` y el filtro de estado en el `ON`, no en el `WHERE`.
+
+**8. Suplidor al que se le compró más + qué productos suministra** (también dos consultas)
+
+```sql
+-- a) cuánto se le compró
+SELECT s.nombreSuplidor, COUNT(*) AS compras, SUM(c.totalCompra) AS total_comprado
+FROM compra c
+JOIN suplidor s ON s.codSuplidor = c.codSuplidor
+WHERE c.codEstadoCompra <> 4
+GROUP BY s.codSuplidor, s.nombreSuplidor
+ORDER BY total_comprado DESC;
+
+-- b) catálogo: qué productos suministra cada uno
+SELECT s.nombreSuplidor, p.descripcionProducto, i.precioCompra
+FROM Inventario_Suplidor i
+JOIN suplidor s ON s.codSuplidor = i.codSuplidor
+JOIN producto p ON p.codProducto = i.codProducto
+ORDER BY s.nombreSuplidor, p.descripcionProducto;
+```
+
+**9. Facturas a crédito: pagadas, con abono parcial, sin pago**
+
+```sql
+SELECT ef.nombreEstadoFactura AS situacion,
+       f.numFactura, f.fechaFactura, f.monto_total,
+       x.montoPendiente
+FROM factura f
+JOIN estadoFactura ef       ON ef.codEstadoFactura = f.codEstadoFactura
+LEFT JOIN cuentas_por_cobrar x ON x.numFactura = f.numFactura
+WHERE f.codCondicionPago = 2
+  AND f.codEstadoFactura <> 4
+ORDER BY ef.nombreEstadoFactura, f.numFactura;
+```
+El estado ya te clasifica: Pagada = completa, Abonada = parcial, Pendiente = sin ningún pago. Eso es justo lo que mantiene el trigger de `cobro`, así que no hay que contar abonos a mano.
+
+**10. Productos del catálogo que no se vendieron**
+
+```sql
+SELECT p.codProducto, p.descripcionProducto
+FROM producto p
+WHERE p.codProducto NOT IN (
+    SELECT d.codProducto
+    FROM detalle_factura d
+    JOIN factura f ON f.numFactura = d.numFactura
+    WHERE f.codEstadoFactura <> 4
+);
+```
+Sale solo P015 Martillo 16 oz.
+
+Una advertencia: el `JOIN factura` dentro de la subconsulta de la 10 **no es opcional**. Si lo quitas, F-116 (anulada) cuenta como venta y el producto que solo aparece ahí desaparece del resultado. Es el error más fácil de cometer en esta pregunta.
