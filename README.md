@@ -10,6 +10,6 @@ Estudiante de Ingeniería de Sistemas en INTEC. Tres proyectos académicos con d
 
 Todos son trabajos de curso en INTEC. Cada README declara mi contribución y las limitaciones.
 
-Credenciales verificables: [Google Cybersecurity Professional Certificate] (https://www.credly.com/badges/b113701a-a53e-4b68-9847-0df67af2bb68/linked_in?t=tns7i4) 
+Credenciales verificables: Google Cybersecurity Professional Certificate (https://www.credly.com/badges/b113701a-a53e-4b68-9847-0df67af2bb68/linked_in?t=tns7i4) 
 
 Contacto: [https://www.linkedin.com/in/enmanuelcarrasco221105] · [ecarrascop05@gmail.com]
