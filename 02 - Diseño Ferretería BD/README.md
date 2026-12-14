@@ -1,3 +1,5 @@
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![MySQL Workbench](https://img.shields.io/badge/MySQL_Workbench-00758F?logo=mysql&logoColor=white)
 # Base de datos de una ferretería
 
 **Categoría:** Bases de datos (diseño e implementación)
