@@ -5,7 +5,7 @@ Estudiante de Ingeniería de Sistemas en INTEC. Tres proyectos académicos con d
 | Proyecto | Área | Tipo | Carpeta |
 |---|---|---|---|
 | NEXORA | Redes y ciberseguridad | Simulación en Packet Tracer | [01- NEXORA-Redes-Ciberseguridad](https://github.com/ECarrasco22/Portafolio-Ing-Sistemas/tree/main/01-%20NEXORA-Redes-Ciberseguridad) |
-| Taller de vehículos | Bases de datos | Diseño documental | [02-BD-Taller-Vehiculos](02-BD-Taller-Vehiculos) |
+| Taller de vehículos | Bases de datos | Diseño documental | [02-BD-Taller-Vehiculos](https://github.com/ECarrasco22/Portafolio-Ing-Sistemas/tree/main/02%20-%20Dise%C3%B1o%20Ferreter%C3%ADa%20BD) |
 | Ferretería | Bases de datos | Diseño e implementación en MySQL | [03-BD-Ferreteria](03-BD-Ferreteria) |
 
 Todos son trabajos de curso en INTEC. Cada README declara mi contribución y las limitaciones.
