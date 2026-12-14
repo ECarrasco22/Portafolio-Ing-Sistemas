@@ -1,5 +1,5 @@
 # Portafolio de Ingeniería de Sistemas: Enmanuel Vladimir Carrasco Paulino
-![Static Badge](https://img.shields.io/badge/INTEC?style=flat-square&logoColor=%23e4002b&label=INTEC&labelColor=%23e4002b&color=%23e4002b&link=https%3A%2F%2Fwww.intec.edu.do%2F)
+![INTEC](https://img.shields.io/badge/Universidad-INTEC-e4002b)
 
 Estudiante de Ingeniería de Sistemas en INTEC. Tres proyectos académicos con documentación y archivos verificables.
 
