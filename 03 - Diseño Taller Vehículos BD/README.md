@@ -1,4 +1,4 @@
-![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927microsoftsqlserver&logoColor=white)
 # Base de datos de un taller de vehículos
 
 **Categoría:** Bases de datos (diseño)
