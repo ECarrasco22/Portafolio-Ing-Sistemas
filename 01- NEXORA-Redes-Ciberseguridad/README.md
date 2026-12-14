@@ -1,3 +1,4 @@
+[![Cisco Packet Tracer](https://img.shields.io/badge/Cisco-Packet_Tracer_9.0.1-1BA0D7?logo=cisco&logoColor=white)](https://www.netacad.com)
 # NEXORA: red empresarial segura y respuesta a incidentes
 
 **Categoría:** Redes y ciberseguridad
